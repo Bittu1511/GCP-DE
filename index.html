@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GCP Data Engineer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="exam-wrapper">
+    <!-- Header -->
+    <div class="exam-header">
+        <span class="exam-title">GCP Professional Data Engineer</span>
+        <span class="question-count" id="qCount">Loading...</span>
+    </div>
+
+    <!-- 🔹 Question Navigator (Jump Panel) -->
+
+
+    <!-- Question Box -->
+    <div class="question-box">
+        <div class="question-text" id="questionText"></div>
+        <form id="quiz-form"></form>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-bar">
+        <button id="submitBtn" onclick="checkAnswer()">Submit Answer</button>
+        <button id="nextBtn" onclick="nextQuestion()" style="display:none;">
+            Next Question ➜
+        </button>
+    </div>
+
+    <!-- Result -->
+    <div id="result-box" class="result-box"></div>
+
+    <!-- Explanation -->
+    <div id="explanation-box" class="explanation-box">
+        <h4>Explanation</h4>
+        <p id="explanationText"></p>
+    </div>
+    <div id="question-nav" class="question-nav"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

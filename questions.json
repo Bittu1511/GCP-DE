@@ -1,0 +1,122 @@
+[
+  {
+    "question": "Your company built a TensorFlow neural-network model with a large number of neurons and layers. The model fits well for the training data. However, when tested against new data, it performs poorly. What method can you employ to address this?",
+    "options": {
+      "A": "Threading",
+      "B": "Serialization",
+      "C": "Dropout Methods",
+      "D": "Dimensionality Reduction"
+    },
+    "correct": "C",
+    "explanation": "The model is overfitting. Dropout randomly disables neurons during training, reducing overfitting and improving generalization. Threading improves speed, serialization is for storage, and dimensionality reduction is unnecessary since training fit is good."
+  },
+  {
+    "question": "You are building a model to make clothing recommendations. You know a user's fashion preference is likely to change over time, so you build a data pipeline to stream new data back to the model as it becomes available. How should you use this data to train the model?",
+    "options": {
+      "A": "Continuously retrain the model on just the new data.",
+      "B": "Continuously retrain the model on a combination of existing data and the new data.",
+      "C": "Train on the existing data while using the new data as your test set.",
+      "D": "Train on the new data while using the existing data as your test set."
+    },
+    "correct": "B",
+    "explanation": "User preferences evolve over time, so the model must learn from both historical and recent data. Retraining with a combination of old and new data allows adaptation without forgetting previous patterns."
+  },
+{
+  "question": "You designed a database for patient records as a pilot project to cover a few hundred patients in three clinics. Your design used a single database table to represent all patients and their visits, and you used self-joins to generate reports. The server resource utilization was at 50%. Since then, the scope of the project has expanded. The database must now store 100 times more patient records. You can no longer run the reports because they either take too long or encounter errors with insufficient compute resources. How should you adjust the database design?",
+  "options": {
+    "A": "Add capacity (memory and disk space) to the database server by the order of 200.",
+    "B": "Shard the tables into smaller ones based on date ranges, and only generate reports with pre-specified date ranges.",
+    "C": "Normalize the master patient-record table into the patient table and the visits table, and create other necessary tables to avoid self-join.",
+    "D": "Partition the table into smaller tables, with one for each clinic. Run queries against the smaller table pairs and use unions for consolidated reports."
+  },
+  "correct": "C",
+  "explanation": "Self-joins are an anti-pattern for scalable database design, especially as data volume grows. Normalizing the schema into separate patient and visits tables eliminates expensive self-joins and improves query performance. This approach aligns with Google-recommended best practices and scales better than adding hardware or sharding by date or clinic."
+},
+{
+  "question": "You create an important report for your large team in Google Data Studio 360. The report uses Google BigQuery as its data source. You notice that visualizations are not showing data that is less than 1-hour old. What should you do?",
+  "options": {
+    "A": "Disable caching by editing the report settings. ",
+    "B": "Disable caching in BigQuery by editing table details",
+    "C": "Refresh your browser tab showing the visualizations. ",
+    "D": "Clear your browser history for the past hour then reload the tab showing the virtualizations."
+  },
+  "correct": "A",
+  "explanation": "Disable caching by editing the report settings. A cache is a temporary data storage system. Fetching cached data can be much faster than fetching it directly from the underlying data set, and helps reduce the number of queries sent, minimizing costs for paid data access."
+},
+
+{
+  "question": "An external customer provides you with a daily dump of data from their database. The data flows into Google Cloud Storage (GCS) as comma-separated values (CSV) files. You want to analyze this data in Google BigQuery, but the data could have rows that are formatted incorrectly or corrupted. How should you build this pipeline?",
+  "options": {
+    "A": "Use federated data sources, and check data in the SQL query.",
+    "B": "Enable BigQuery monitoring in Google Stackdriver and create an alert.",
+    "C": "Import the data into BigQuery using the gcloud CLI and set max_bad_records to 0.",
+    "D": "Run a Google Cloud Dataflow batch pipeline to import the data into BigQuery, and push errors to another dead-letter table for analysis."
+  },
+  "correct": "D",
+  "explanation": "Using a Google Cloud Dataflow batch pipeline allows you to validate, clean, and transform the data before loading it into BigQuery. Dataflow can handle corrupted or incorrectly formatted rows by routing them to a separate dead-letter table for further analysis, ensuring that only clean and valid data is loaded into BigQuery."
+},
+{
+  "question": "Your weather app queries a database every 15 minutes to get the current temperature. The frontend is powered by Google App Engine and serves millions of users. How should you design the frontend to respond to a database failure?",
+  "options": {
+    "A": "Issue a command to restart the database servers.",
+    "B": "Retry the query with exponential backoff, up to a cap of 15 minutes.",
+    "C": "Retry the query every second until it comes back online to minimize staleness of data.",
+    "D": "Reduce the query frequency to once every hour until the database comes back online."
+  },
+  "correct": "B",
+  "explanation": "Google App Engine applications should use exponential backoff when retrying database connections. If the database is temporarily unavailable, sending too many simultaneous requests can waste resources and slow recovery. Exponential backoff prevents overwhelming the database and allows it to recover gracefully."
+},
+{
+  "question": "You are creating a model to predict housing prices. Due to budget constraints, you must run it on a single resource-constrained virtual machine. Which learning algorithm should you use?",
+  "options": {
+    "A": "Linear regression",
+    "B": "Logistic classification",
+    "C": "Recurrent neural network",
+    "D": "Feedforward neural network"
+  },
+  "correct": "A",
+  "explanation": "Linear regression is appropriate when predicting numeric values such as housing prices and is computationally efficient. Logistic regression is used for classification, while neural networks require more computational resources and are unnecessary for this use case."
+},
+{
+  "question": "You are building a new real-time data warehouse for your company and will use Google BigQuery streaming inserts. There is no guarantee that data will only be sent once, but you have a unique ID for each row and an event timestamp. You want to ensure that duplicates are not included while interactively querying data. Which query type should you use?",
+  "options": {
+    "A": "Include ORDER BY DESC on the timestamp column and LIMIT to 1.",
+    "B": "Use GROUP BY on the unique ID column and timestamp column and SUM on the values.",
+    "C": "Use the LAG window function with PARTITION BY unique ID along with WHERE LAG IS NOT NULL.",
+    "D": "Use the ROW_NUMBER window function with PARTITION BY unique ID along with WHERE row equals 1."
+  },
+  "correct": "D",
+  "explanation": "Using the ROW_NUMBER window function partitioned by the unique ID ensures that only one record per ID is returned. Filtering where row number equals 1 effectively removes duplicates while allowing interactive querying of streaming data."
+},
+{
+  "question": "Your company is using WILDCARD tables to query data across multiple tables with similar names. The SQL statement is currently failing with the following error:\n\nSyntax error: Expected end of statement but got \"-\" at [4:11]\n\nSELECT age\nFROM\n  bigquery-public-data.noaa_gsod.gsod\nWHERE\n  age != 99\n  AND _TABLE_SUFFIX = '1929'\nORDER BY\n  age DESC\n\nWhich table name will make the SQL statement work correctly?",
+  "options": {
+    "A": "bigquery-public-data.noaa_gsod.gsod",
+    "B": "bigquery-public-data.noaa_gsod.gsod*",
+    "C": "`bigquery-public-data.noaa_gsod.gsod`*",
+    "D": "`bigquery-public-data.noaa_gsod.gsod*`"
+  },
+  "correct": "D",
+  "explanation": "When querying wildcard tables in BigQuery, the wildcard character (*) must be included inside the backticks. This allows BigQuery to correctly interpret the table pattern and enables the use of the _TABLE_SUFFIX pseudo-column. Hyphens in project names also require backticks."
+},
+{
+  "question": "Your company is in a highly regulated industry. One of your requirements is to ensure individual users have access only to the minimum amount of information required to do their jobs. You want to enforce this requirement with Google BigQuery. Which three approaches can you take? (Choose three.)",
+  "options": {
+    "A": "Disable writes to certain tables.",
+    "B": "Restrict access to tables by role.",
+    "C": "Ensure that the data is encrypted at all times.",
+    "D": "Restrict BigQuery API access to approved users.",
+    "E": "Segregate data across multiple tables or databases.",
+    "F": "Use Google Stackdriver Audit Logging to determine policy violations."
+  },
+  "correct": ["B", "D", "E"],
+  "explanation": "Restricting access to tables by role allows fine-grained permission control in BigQuery. Restricting BigQuery API access ensures that only approved users or services can query the data. Segregating data across multiple tables or databases enables limiting access to only the required datasets. While options A, C, and F are important for security and auditing, they do not directly enforce fine-grained access control."
+}
+
+
+
+
+
+
+
+]
