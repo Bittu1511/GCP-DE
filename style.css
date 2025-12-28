@@ -146,3 +146,60 @@ body {
     border-color: #1a73e8;
 }
 
+@media (max-width: 900px) {
+    .exam-wrapper {
+        width: 95%;
+        margin: 20px auto;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .exam-header {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+
+    .question-text {
+        font-size: 15px;
+    }
+
+    .option {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .option input {
+        transform: scale(1.1);
+    }
+
+    .action-bar {
+        text-align: center;
+    }
+
+    .action-bar button {
+        width: 100%;
+        margin: 8px 0 0;
+    }
+
+    .sql-block {
+        font-size: 13px;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .question-nav {
+        gap: 6px;
+        padding: 10px;
+    }
+
+    .question-nav button {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+}
+
+
